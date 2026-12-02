@@ -1,0 +1,23 @@
+# GiftDrop Daily — Netlify configuration.
+# Static site is served from the repo root; the game's core features
+# (daily seed, signed play-tokens, validated scores, leaderboard) run as
+# Netlify Functions under netlify/functions/, exposed as /api/* below.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/seed"
+  to = "/.netlify/functions/seed"
+  status = 200
+
+[[redirects]]
+  from = "/api/score"
+  to = "/.netlify/functions/score"
+  status = 200
+
+[[redirects]]
+  from = "/api/leaderboard"
+  to = "/.netlify/functions/leaderboard"
+  status = 200

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GiftDrop Daily — one world, one gift-drop, every day</title>
+<meta name="description" content="A daily-seeded holiday gift-catching game. Everyone worldwide plays the same drop pattern today. Catch gifts, dodge coal, climb the global daily leaderboard.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <h1>🎁 GiftDrop <span>Daily</span></h1>
+    <p class="tagline">One world. One gift-drop pattern. Refreshed every UTC midnight.</p>
+  </header>
+
+  <div class="layout">
+    <section class="stage-card">
+      <div class="stage">
+        <canvas id="game" width="420" height="640" aria-label="GiftDrop game area"></canvas>
+
+        <div class="hud" aria-hidden="true">
+          <div class="pill">Score <strong id="hudScore">0</strong></div>
+          <div class="pill">Best <strong id="hudBest">0</strong></div>
+          <div class="pill">⏱ <strong id="hudTime">60</strong>s</div>
+        </div>
+        <div class="timebar"><div id="timeFill"></div></div>
+
+        <!-- Start screen -->
+        <div id="startScreen" class="overlay">
+          <div class="card">
+            <h2>Today's drop is ready!</h2>
+            <p class="date-line">📅 <span id="todayDate">…</span> · <span id="playersToday">…</span></p>
+            <p>Move Santa's sleigh to catch the falling gifts.
+               Dodge the <strong>coal</strong> — it costs 25 points and stuns your sleigh!</p>
+            <table class="scoring">
+              <tr><td><span class="dot red"></span> Red gift</td><td>+10</td>
+                  <td><span class="dot green"></span> Green gift</td><td>+15</td></tr>
+              <tr><td><span class="dot blue"></span> Blue gift</td><td>+25</td>
+                  <td><span class="dot gold"></span> Golden gift</td><td>+50</td></tr>
+              <tr><td><span class="dot coal"></span> Coal</td><td>−25 + stun</td>
+                  <td>⏱ Round</td><td>60 sec</td></tr>
+            </table>
+            <p class="controls-line">🖱 Mouse · 👆 Touch · ⌨️ ← → arrow keys</p>
+            <button id="startBtn" class="big-btn" disabled>Loading today's pattern…</button>
+            <p id="seedNote" class="note">Fetching today's seed from the server…</p>
+          </div>
+        </div>
+
+        <!-- Game over screen -->
+        <div id="overScreen" class="overlay hidden">
+          <div class="card">
+            <h2>⏰ Time's up!</h2>
+            <p class="final-score">You scored <strong id="finalScore">0</strong></p>
+            <p id="finalDetail" class="note"></p>
+            <form id="submitForm">
+              <label for="nameInput">Your name for today's leaderboard</label>
+              <div class="submit-row">
+                <input id="nameInput" type="text" maxlength="16" autocomplete="off"
+                       placeholder="e.g. SantaFan99">
+                <button id="submitBtn" class="big-btn small" type="submit">Submit score</button>
+              </div>
+            </form>
+            <p id="submitStatus" class="note" role="status"></p>
+            <button id="againBtn" class="ghost-btn" type="button">↻ Play again</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Everyone on Earth plays the <em>same</em> pattern today — the seed is issued by the server, so it's fair game. New pattern at 00:00 UTC.</p>
+    </section>
+
+    <aside class="board-card">
+      <h2>🏆 Today's leaderboard</h2>
+      <p class="board-sub"><span id="boardDate">…</span> · <span id="boardTotal">0 players</span></p>
+      <ol id="boardList" class="board-list">
+        <li class="empty">No scores yet today — be the first!</li>
+      </ol>
+      <div class="how">
+        <h3>How it works</h3>
+        <p>Netlify Functions issue today's seed and a signed play-token,
+           validate every submitted score against today's pattern, and keep
+           the global board in Netlify Blobs. Same drop for everyone — the
+           only difference is your sleigh work. 🎅</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>Built for Netlify Unwrapped · Week 1: Games · Powered by Netlify Server (Functions + Blobs)</p>
+  </footer>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>

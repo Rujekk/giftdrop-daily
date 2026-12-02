@@ -127,8 +127,8 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; }
 .final-score { font-size: 20px; }
 .final-score strong { color: var(--red); font-size: 26px; }
 
-.scoring { margin: 10px auto; border-collapse: collapse; font-size: 14px; }
-.scoring td { padding: 3px 6px; text-align: left; }
+.scoring { margin: 10px auto; border-collapse: collapse; font-size: 13.5px; }
+.scoring td { padding: 3px 5px; text-align: left; white-space: nowrap; }
 .scoring td:nth-child(even) { font-weight: 800; text-align: right; color: var(--pine); }
 .dot {
   display: inline-block; width: 13px; height: 13px; border-radius: 4px;

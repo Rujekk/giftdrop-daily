@@ -157,12 +157,17 @@ canvas.addEventListener("pointermove", (e) => {
 canvas.addEventListener("pointerdown", (e) => {
   sleigh.tx = pointerToGameX(e.clientX);
 });
+function typingInField(e) {
+  return e.target instanceof Element && !!e.target.closest("input, textarea, select");
+}
 window.addEventListener("keydown", (e) => {
+  if (typingInField(e)) return; // don't eat spaces/arrows in the name field
   if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
   if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
   if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
 });
 window.addEventListener("keyup", (e) => {
+  if (typingInField(e)) return;
   if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
   if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
 });

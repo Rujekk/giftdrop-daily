@@ -65,11 +65,18 @@ const { min, max } = scoreBounds(seed.seed);
 const t4 = await postScore({ name: "Mallory", score: max + 1, playToken: seed.playToken, durationMs: 60000 });
 check("score above max rejected (400)", t4.status === 400, `max=${max}`);
 
-// 7. Symbol-only name is rejected
-const t5 = await postScore({ name: "<script>", score: 10, playToken: seed.playToken, durationMs: 60000 });
-check("unsafe name rejected (400)", t5.status === 400, JSON.stringify(t5.data));
+// 7. A name that sanitizes to empty is rejected; markup is stripped, not stored
+const t5 = await postScore({ name: "%%<>", score: 10, playToken: seed.playToken, durationMs: 60000 });
+check("empty-after-sanitize name rejected (400)", t5.status === 400, JSON.stringify(t5.data));
+const t5b = await postScore({ name: "<b>Elf</b>", score: 10, playToken: seed.playToken, durationMs: 60000 });
+check(
+  "markup in name is stripped before storage",
+  t5b.status === 200 && t5b.data.entry.name === "bElfb",
+  JSON.stringify(t5b.data.entry ?? t5b.data)
+);
 
 // 8. A legitimate score is accepted and ranked
+const boardBefore = await (await fetch(`${BASE}/api/leaderboard`)).json();
 const goodScore = Math.min(120, max);
 const ok = await postScore({ name: "Test Elf", score: goodScore, playToken: seed.playToken, durationMs: 60000 });
 check("valid score accepted (200)", ok.status === 200, JSON.stringify(ok.data));
@@ -77,7 +84,7 @@ check("response reports a rank", ok.data.rank === 1 || ok.data.rank >= 1, `rank=
 
 // 9. The entry shows up on the leaderboard
 const board1 = await (await fetch(`${BASE}/api/leaderboard`)).json();
-check("leaderboard total grew by 1", board1.total === board0.total + 1, `${board0.total} -> ${board1.total}`);
+check("leaderboard total grew by 1", board1.total === boardBefore.total + 1, `${boardBefore.total} -> ${board1.total}`);
 check(
   "leaderboard contains the test entry",
   board1.top.some((e) => e.name === "Test Elf" && e.score === goodScore)
